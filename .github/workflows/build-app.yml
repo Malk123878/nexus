@@ -26,9 +26,12 @@ jobs:
           curl -fLO $base/obscura-termux-v0.2.6-aarch64.tar.gz
           curl -fLO $base/SHA256SUMS
           sha256sum -c --ignore-missing SHA256SUMS
-          tar -xzf obscura-termux-v0.2.6-aarch64.tar.gz obscura
+          mkdir engine && tar -xzf obscura-termux-v0.2.6-aarch64.tar.gz -C engine
+          find engine -type f
+          bin=$(find engine -type f -name obscura | head -n 1)
+          test -n "$bin"
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          mv obscura app/src/main/jniLibs/arm64-v8a/libobscura.so
+          mv "$bin" app/src/main/jniLibs/arm64-v8a/libobscura.so
           sha256sum app/src/main/jniLibs/arm64-v8a/libobscura.so
       - run: cd app && gradle assembleDebug
       - uses: actions/upload-artifact@v4
